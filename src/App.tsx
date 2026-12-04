@@ -5,12 +5,21 @@ import {
   Check,
   Clapperboard,
   Globe,
+  GraduationCap,
   Image as ImageIcon,
   Instagram,
+  ListMusic,
   Mail,
+  Megaphone,
   Menu,
   MessageCircle,
+  Mic,
+  Music,
   Play,
+  SlidersHorizontal,
+  Sparkles,
+  TrendingUp,
+  Video,
   X,
 } from "lucide-react";
 
@@ -22,6 +31,7 @@ const EMAIL = "novarealezaprods@gmail.com";
 const NAV_LINKS = [
   { label: "Beats", href: "#beats" },
   { label: "Pack", href: "#pack" },
+  { label: "Planos", href: "#planos" },
   { label: "Serviços", href: "#servicos" },
   { label: "Sobre", href: "#sobre" },
   { label: "Contato", href: "#contato" },
@@ -91,13 +101,10 @@ function Nav() {
       >
         <a href="#topo" className="flex items-center gap-2.5" aria-label="Nova Realeza — voltar ao topo">
           <img
-            src="/img/juda-avatar.webp"
-            alt="Leão da Nova Realeza"
-            className="h-9 w-9 rounded-full object-cover ring-1 ring-gold/60"
+            src="/img/logo-nova-realeza.webp"
+            alt="Nova Realeza Produções"
+            className="h-10 w-auto"
           />
-          <span className="hidden font-display text-sm font-bold tracking-[0.22em] text-gold-light min-[400px]:inline">
-            NOVA REALEZA
-          </span>
         </a>
 
         <ul className="hidden items-center gap-7 lg:flex">
@@ -273,13 +280,10 @@ function Hero() {
                   className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(240,212,122,0.35),transparent_55%)]"
                 />
                 <img
-                  src="/img/juda-avatar.webp"
-                  alt="Leão dourado da Nova Realeza com fone de ouvido"
-                  className="parallax-lion absolute left-1/2 top-[42%] w-[86%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_28px_rgba(212,175,55,0.65)]"
+                  src="/img/logo-nova-realeza.webp"
+                  alt="Logo Nova Realeza Produções"
+                  className="parallax-lion absolute left-1/2 top-[42%] w-[92%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_28px_rgba(212,175,55,0.65)]"
                 />
-                <p className="absolute inset-x-0 bottom-5 text-center font-display text-[0.6rem] font-bold uppercase tracking-[0.34em] text-gold-light/90">
-                  Nova Realeza
-                </p>
               </div>
             </div>
           </div>
@@ -308,26 +312,132 @@ const PACK_CHECKS = [
 
 const PACK_STYLES = ["hard", "crank", "plugg", "hood"];
 
+const PLANS = [
+  {
+    name: "Plano Prata",
+    cta: "Quero o Plano Prata",
+    badge: null as string | null,
+    featured: false,
+    accentBorder: "border-slate-300/40",
+    accentText: "text-slate-200",
+    accentChip: "border-slate-300/40 bg-slate-300/10 text-slate-200",
+    included: [
+      "Gravação",
+      "Mixagem",
+      "Masterização",
+      "Beat de licença exclusiva",
+      "Distribuição em todas as plataformas digitais",
+      "Capa em 2 formatos",
+    ],
+    excluded: ["Arte p/ pré-save"],
+  },
+  {
+    name: "Plano Ouro",
+    cta: "Quero o Plano Ouro",
+    badge: "Mais escolhido",
+    featured: true,
+    accentBorder: "border-gold/70",
+    accentText: "text-gold-light",
+    accentChip: "border-gold/50 bg-gold/10 text-gold-light",
+    included: [
+      "Gravação",
+      "Mixagem",
+      "Masterização",
+      "Beat de licença exclusiva",
+      "Arte p/ pré-save",
+      "Capa em 2 formatos (YouTube/Spotify)",
+      "Distribuição autoral p/ todas as plataformas digitais",
+      "Curso de sessão virtual",
+    ],
+    excluded: ["Divulgação em página", "Playlist Spotify"],
+  },
+  {
+    name: "Plano Diamante",
+    cta: "Quero o Plano Diamante",
+    badge: null as string | null,
+    featured: false,
+    accentBorder: "border-sky-400/60",
+    accentText: "text-sky-200",
+    accentChip: "border-sky-400/50 bg-sky-400/10 text-sky-200",
+    included: [
+      "Gravação",
+      "Mixagem",
+      "Masterização",
+      "Beat de licença exclusiva",
+      "Arte p/ pré-save",
+      "Capa em 2 formatos (YouTube/Spotify)",
+      "Curso de sessão virtual",
+      "Distribuição autoral p/ todas as plataformas digitais",
+      "Motion video",
+      "5 vídeos curtos atrativos",
+      "Divulgação em página",
+      "Playlist Spotify",
+      "Ferramenta impulsionamento Google Ads",
+    ],
+    excluded: [] as string[],
+  },
+];
+
 const SERVICES = [
+  {
+    icon: Mic,
+    title: "Gravação",
+    text: "Grave sua voz no estúdio, com acompanhamento do início ao fim.",
+  },
   {
     icon: AudioWaveform,
     title: "Mixagem",
-    text: "Mix e master para o seu som chegar pronto pra lançar, com peso e clareza.",
+    text: "Equilíbrio, peso e clareza para o seu som soar profissional.",
+  },
+  {
+    icon: SlidersHorizontal,
+    title: "Masterização",
+    text: "O acabamento final para o som sair pronto para todas as plataformas.",
+  },
+  {
+    icon: Music,
+    title: "Beat Exclusivo",
+    text: "Um beat feito só para você, com licença exclusiva.",
   },
   {
     icon: ImageIcon,
-    title: "Capa",
-    text: "Arte de capa que representa o som antes mesmo do play.",
+    title: "Capa (2 formatos)",
+    text: "Arte de capa nos formatos de YouTube e Spotify.",
   },
   {
-    icon: Clapperboard,
-    title: "Motion",
-    text: "Motion e visualizer para o lançamento viver no feed e nos stories.",
+    icon: Sparkles,
+    title: "Arte p/ pré-save",
+    text: "Arte para divulgar o pré-save antes do lançamento.",
   },
   {
     icon: Globe,
     title: "Distribuição",
-    text: "Seu som em todas as plataformas, com o lançamento organizado.",
+    text: "Seu som em todas as plataformas digitais.",
+  },
+  {
+    icon: Video,
+    title: "Motion Video",
+    text: "Vídeo em movimento para dar vida ao lançamento.",
+  },
+  {
+    icon: Megaphone,
+    title: "Divulgação em Página",
+    text: "Seu lançamento divulgado na página da Nova Realeza.",
+  },
+  {
+    icon: ListMusic,
+    title: "Playlist Spotify",
+    text: "Seu som incluído em playlist no Spotify.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Curso de Sessão Virtual",
+    text: "Aprenda em sessão virtual com a equipe da produtora.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Impulsionamento Google Ads",
+    text: "Ferramenta de impulsionamento no Google Ads para o lançamento.",
   },
 ];
 
@@ -414,29 +524,102 @@ function PackSection() {
   );
 }
 
-function ServicesSection() {
+function PlansSection() {
   return (
-    <section id="servicos" className="scroll-mt-24 bg-coal px-5 py-20 sm:px-8 sm:py-28">
+    <section id="planos" className="scroll-mt-24 bg-coal px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="text-center font-display text-xs font-semibold uppercase tracking-[0.28em] text-gold-light">
-            Serviços
+            Planos
           </p>
           <h2 className="mx-auto mt-3 max-w-2xl text-center font-display text-3xl font-black leading-tight text-white sm:text-5xl">
-            Do beat ao lançamento.
+            Escolha o plano do seu lançamento.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-white/65">
-            Tudo que o seu som precisa depois de pronto — sem você ter que
-            correr atrás de cada etapa em um lugar diferente.
+            Do primeiro som ao lançamento completo: gravação, mix, capa e
+            distribuição em um só lugar.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:gap-6">
+        <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-3 lg:gap-6">
+          {PLANS.map((plan, i) => (
+            <Reveal key={plan.name} delay={i * 100} className="h-full">
+              <article
+                className={`relative flex h-full flex-col rounded-3xl border bg-smoke/80 p-7 ${plan.accentBorder} ${
+                  plan.featured
+                    ? "shadow-[0_0_60px_-12px_rgba(212,175,55,0.45)] lg:-translate-y-2"
+                    : ""
+                }`}
+              >
+                {plan.badge && (
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold px-4 py-1.5 font-display text-xs font-extrabold uppercase tracking-widest text-black">
+                    {plan.badge}
+                  </span>
+                )}
+                <h3
+                  className={`font-display text-2xl font-black uppercase tracking-wide ${plan.accentText}`}
+                >
+                  {plan.name}
+                </h3>
+
+                <ul className="mt-6 flex-1 space-y-3">
+                  {plan.included.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-white/85">
+                      <Check className="mt-0.5 h-5 w-5 shrink-0 text-green-400" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                  {plan.excluded.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-white/35 line-through"
+                    >
+                      <X className="mt-0.5 h-5 w-5 shrink-0 text-red-500" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="gold-btn mt-8 rounded-full bg-gold px-7 py-3.5 text-center font-display text-sm font-extrabold tracking-wide text-black"
+                >
+                  {plan.cta}
+                </a>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ServicesSection() {
+  return (
+    <section id="servicos" className="scroll-mt-24 bg-ink px-5 py-20 sm:px-8 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <p className="text-center font-display text-xs font-semibold uppercase tracking-[0.28em] text-gold-light">
+            Serviços por categoria
+          </p>
+          <h2 className="mx-auto mt-3 max-w-2xl text-center font-display text-3xl font-black leading-tight text-white sm:text-5xl">
+            Escolha só o que você precisa.
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-center text-white/65">
+            Não quer um plano fechado? Escolha os serviços avulsos por
+            categoria e monte do seu jeito.
+          </p>
+        </Reveal>
+
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {SERVICES.map((service, i) => (
-            <Reveal key={service.title} delay={i * 100}>
+            <Reveal key={service.title} delay={(i % 3) * 100} className="h-full">
               <article className="service-card flex h-full flex-col rounded-3xl border border-white/10 bg-smoke/80 p-7">
                 <service.icon className="h-9 w-9 text-gold" strokeWidth={1.6} />
-                <h3 className="mt-5 font-display text-2xl font-extrabold text-white">
+                <h3 className="mt-5 font-display text-xl font-extrabold text-white">
                   {service.title}
                 </h3>
                 <p className="mt-2 flex-1 leading-relaxed text-white/65">{service.text}</p>
@@ -447,7 +630,7 @@ function ServicesSection() {
                   className="mt-6 inline-flex items-center gap-2 font-semibold text-gold-light hover:text-gold"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Chamar no WhatsApp
+                  Solicitar
                 </a>
               </article>
             </Reveal>
@@ -466,12 +649,12 @@ function AboutSection() {
           <div className="relative mx-auto w-fit">
             <div
               aria-hidden="true"
-              className="absolute -inset-5 rounded-full bg-gold/20 blur-3xl"
+              className="absolute -inset-5 rounded-3xl bg-gold/20 blur-3xl"
             />
             <img
-              src="/img/juda-avatar.webp"
-              alt="Leão da Nova Realeza"
-              className="relative w-56 rounded-full ring-1 ring-gold/50 sm:w-72"
+              src="/img/logo-nova-realeza.webp"
+              alt="Logo Nova Realeza Produções"
+              className="relative w-full max-w-sm rounded-2xl ring-1 ring-gold/50"
               loading="lazy"
             />
           </div>
@@ -574,13 +757,10 @@ function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center">
         <a href="#topo" className="flex items-center gap-2.5">
           <img
-            src="/img/juda-avatar.webp"
-            alt="Leão da Nova Realeza"
-            className="h-10 w-10 rounded-full object-cover ring-1 ring-gold/60"
+            src="/img/logo-nova-realeza.webp"
+            alt="Nova Realeza Produções"
+            className="h-11 w-auto"
           />
-          <span className="font-display text-sm font-bold tracking-[0.22em] text-gold-light">
-            NOVA REALEZA
-          </span>
         </a>
 
         <nav aria-label="Links do rodapé">
@@ -628,6 +808,7 @@ export default function App() {
       <main>
         <Hero />
         <PackSection />
+        <PlansSection />
         <ServicesSection />
         <AboutSection />
         <ContactSection />
